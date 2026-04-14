@@ -1,0 +1,29 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+pytest-cache-files-*/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+
+# Private raw data
+data/*
+!data/.gitkeep
+
+# Generated artifacts
+artifacts/
+outputs/*
+!outputs/.gitkeep
+logs/
+wandb/
+tensorboard/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,47 @@
+project:
+  name: diffusion_model_score
+  seed: 42
+
+paths:
+  data_dir: data
+  manifest_path: artifacts/manifests/panel_manifest.csv
+  output_dir: outputs/train_example
+
+data:
+  image_column: image_path
+  metadata_numeric_columns:
+    - num_channels
+    - sample_count
+    - duration_seconds
+    - voltage_mean
+    - voltage_std
+    - voltage_min
+    - voltage_max
+  metadata_categorical_columns:
+    - schema_name
+  image_size: 256
+  train_fraction: 0.9
+  num_workers: 0
+
+model:
+  sample_size: 256
+  in_channels: 3
+  out_channels: 3
+  metadata_condition_channels: 8
+  base_channels: 64
+  layers_per_block: 2
+  block_out_channels: [64, 128, 256]
+  down_block_types: ["DownBlock2D", "DownBlock2D", "AttnDownBlock2D"]
+  up_block_types: ["AttnUpBlock2D", "UpBlock2D", "UpBlock2D"]
+
+training:
+  batch_size: 4
+  num_epochs: 5
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+  gradient_clip_norm: 1.0
+  gradient_accumulation_steps: 1
+  mixed_precision: false
+  num_train_timesteps: 1000
+  save_every_epochs: 1
+

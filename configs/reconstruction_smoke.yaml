@@ -1,0 +1,13 @@
+paths:
+  data_dir: data
+  output_dir: outputs/reconstruction_smoke
+
+reconstruction:
+  max_panels: 25
+  save_previews: true
+  preview_count: 8
+  line_widths: [1, 2, 3, 4]
+  x_left_deltas: [-8, 0, 8]
+  x_right_deltas: [-12, 0, 12]
+  amplitude_scale_multipliers: [0.9, 1.0, 1.1]
+  y_offset_deltas: [-4, 0, 4]
